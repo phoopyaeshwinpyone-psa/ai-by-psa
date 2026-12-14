@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ai by PSA</title>
+<meta name="claude:search" content="The website of Ai by PSA, a creator of short Myanmar horror films and animations made with AI. Minimal white collage design in sky blue, black and white: a film still cut into circles, arches and strips that reassemble as you scroll, a tiny fixed menu, a filterable film grid that opens a player or TikTok, a most-watched bar chart, a download section for the Foryou short-drama app, an about section, and an edit mode where the owner uploads covers and videos and changes titles. Also a filmography, video portfolio or TikTok creator page.">
+<meta name="description" content="Ai by PSA makes short Myanmar horror films and animations with AI. Watch The Last Train, School, The Other Me, Monster, Star and more, and follow @aibypsa on TikTok.">
+<link rel="canonical" href="https://phoopyaeshwinpyone-psa.github.io/ai-by-psa/">
+<meta property="og:url" content="https://phoopyaeshwinpyone-psa.github.io/ai-by-psa/">
+<meta property="og:image" content="https://phoopyaeshwinpyone-psa.github.io/ai-by-psa/media/7713252104877509906.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ai by PSA: Myanmar AI horror short films">
+<meta property="og:description" content="Short Myanmar horror films and animations made with AI. Follow @aibypsa on TikTok.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Ai by PSA","alternateName":["AI by PSA","aibypsa","PSA"],"description":"Short Myanmar horror films and animations made with AI.","sameAs":["https://www.tiktok.com/@aibypsa"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=Noto+Sans+Myanmar:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#000000);--ink:light-dark(#000000,#ffffff);--mute:light-dark(#555555,#a8a8a8);
+--line:light-dark(#d9d9d9,#333333);--sky:#87cdf2;--skyt:light-dark(#0b6fa4,#87cdf2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter Tight","Noto Sans Myanmar","Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
+[lang=my]{font-family:"Noto Sans Myanmar","Inter Tight",sans-serif;line-height:1.75;letter-spacing:0}
+h1,h2,h3{margin:0;font-weight:500;line-height:1.15;letter-spacing:-.015em}
+a{color:inherit}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--skyt);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(24px,4vw)}
+.lbl{font-size:13px;font-weight:800;letter-spacing:.02em;text-transform:uppercase}
+
+/* fixed chrome */
+.brand{position:fixed;top:20px;left:max(24px,2vw);z-index:20;display:flex;gap:18px;align-items:flex-start;color:#fff;mix-blend-mode:difference;text-decoration:none}
+.brand b{font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.brand span{font-size:13px;line-height:1.5;max-width:15em}
+.tt{position:fixed;top:14px;right:max(16px,2vw);z-index:20;width:44px;height:44px;display:grid;place-items:center;color:#fff;mix-blend-mode:difference}
+.tt svg{width:22px;height:22px}
+.menu{position:fixed;left:max(24px,2vw);bottom:22px;z-index:20;display:grid;gap:0;color:#fff;mix-blend-mode:difference}
+.brand.sky,.tt.sky,.menu.sky{mix-blend-mode:normal;color:#000}
+.menu a{text-decoration:none;font-size:13px;font-weight:800;text-transform:uppercase;line-height:1.35;padding:1px 0}
+.menu a:hover{text-decoration:underline}
+.menu a.gap{margin-top:14px}
+.latest{position:fixed;right:0;bottom:0;z-index:20;display:flex;width:min(380px,100%);background:var(--sky);color:#000;text-decoration:none;cursor:pointer;border:0;padding:0;text-align:left}
+.latest img{width:118px;aspect-ratio:1;object-fit:cover}
+.latest div{padding:12px 16px;display:grid;align-content:start;gap:2px;font-size:13.5px;line-height:1.4}
+.latest i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#000;margin-right:6px}
+.latest b{font-size:15px;font-weight:600;margin-top:6px}
+.latest .x{position:absolute;top:2px;right:2px;width:36px;height:36px;border:0;background:none;font-size:20px;cursor:pointer;color:#000}
+.latest[hidden]{display:none}
+@media(max-width:700px){
+ .brand span{display:none}
+ .menu{grid-auto-flow:column;gap:14px;bottom:auto;top:20px;left:auto;right:64px}
+ .menu a.gap,.menu .opt{display:none}
+ .latest{display:none}
+}
+
+/* hero collage */
+.hero{position:relative;height:260vh}
+.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.stage{position:absolute;left:50%;top:calc(50% - 50px);width:min(84vw,1000px,(100svh - 330px)*1.7778);aspect-ratio:16/9;transform:translate(-50%,-50%)}
+.pc{position:absolute;overflow:hidden;will-change:transform}
+.pc img{position:absolute;max-width:none;object-fit:cover}
+.dc{position:absolute;overflow:hidden;will-change:transform}
+.dc img{width:100%;height:100%;object-fit:cover}
+.s-a{border-radius:999px 999px 0 0}
+.s-d{border-radius:0 0 999px 999px}
+.s-c{border-radius:50%}
+.s-l{border-radius:999px 0 0 999px}
+.s-p{clip-path:polygon(0 12%,100% 0,88% 100%,6% 88%)}
+.s-q{clip-path:polygon(14% 0,100% 8%,100% 100%,0 86%)}
+.cap{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);text-align:center;opacity:0;transition:opacity .4s;width:min(90vw,520px)}
+.cap.on{opacity:1}
+.cap p{margin:0 0 10px;font-size:15px}
+.cap .btn{margin:0 4px}
+.cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font-size:13px;font-weight:800;text-transform:uppercase;transition:opacity .3s}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:999px;border:1px solid var(--ink);background:transparent;font-weight:600;text-decoration:none;cursor:pointer}
+.btn.fill{background:var(--sky);border-color:var(--sky);color:#000}
+.btn:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+
+/* sections */
+section.blk{padding-block:clamp(72px,11vw,160px)}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:16px 40px;margin-bottom:clamp(32px,5vw,64px)}
+.sh h2{font-size:clamp(30px,4.4vw,56px)}
+.sh p{margin:14px 0 0;color:var(--mute);max-width:38em}
+@media(max-width:760px){.sh{grid-template-columns:minmax(0,1fr)}}
+
+.tabs{display:flex;gap:4px 20px;flex-wrap:wrap;margin-top:22px}
+.tabs button{background:none;border:0;padding:10px 0;min-height:44px;cursor:pointer;font-size:13px;font-weight:800;text-transform:uppercase;color:var(--mute)}
+.tabs button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:56px 28px}
+.film{display:flex;flex-direction:column;gap:12px;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.shot{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;background:#111;width:100%}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.shot.tall .bgb{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);filter:blur(18px) brightness(.5)}
+.shot.tall img.fg{position:relative;object-fit:contain}
+.film:hover img.fg{transform:scale(1.04)}
+.film:hover h3{text-decoration:underline;text-underline-offset:4px}
+.film h3{font-size:20px}
+.film h3 span{display:block;font-size:16px;font-weight:400;color:var(--mute);margin-top:2px}
+.meta{font-size:13.5px;color:var(--mute)}
+.meta b{font-weight:800;text-transform:uppercase;color:var(--ink);font-size:12.5px;margin-right:4px}
+
+.chart{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:minmax(0,16em) minmax(0,1fr) 5em;gap:18px;align-items:center;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.bar .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .t{height:22px;border-bottom:1px solid var(--line)}
+.bar .t i{display:block;height:100%;background:var(--ink)}
+.bar:first-child .t i{background:var(--sky)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.bar:hover .n{text-decoration:underline}
+.note{font-size:13.5px;color:var(--mute);margin-top:28px}
+@media(max-width:640px){.bar{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.bar .t{grid-column:1/-1;grid-row:2}}
+
+/* app */
+.app{background:var(--sky);color:#000}
+.app .sh p{color:#1b3b4d}
+.appg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:center}
+.phone{justify-self:center;width:min(290px,76vw);aspect-ratio:9/19;border-radius:999px 999px 40px 40px/180px 180px 40px 40px;background:#000;padding:12px}
+.scr{position:relative;width:100%;height:100%;border-radius:999px 999px 30px 30px/170px 170px 30px 30px;overflow:hidden;color:#fff}
+.scr>img{width:100%;height:100%;object-fit:cover}
+.scr .top{position:absolute;top:70px;left:0;right:0;text-align:center;font-weight:800;font-size:17px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.scr .top span{display:block;font-weight:500;font-size:13px}
+.scr .side{position:absolute;right:12px;bottom:110px;display:grid;gap:14px}
+.scr .side i{display:block;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.6)}
+.scr .cp{position:absolute;left:16px;right:62px;bottom:40px;font-size:13.5px;line-height:1.35;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+.scr .cp b{display:block;font-size:16px}
+.scr .prog{position:absolute;left:16px;right:16px;bottom:24px;height:3px;background:rgba(255,255,255,.3)}
+.scr .prog::after{content:"";display:block;width:38%;height:100%;background:var(--sky)}
+.feats{list-style:none;margin:0 0 32px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px}
+.feats li{border-top:1px solid #000;padding-top:12px}
+.feats b{display:block;font-size:13px;font-weight:800;text-transform:uppercase;margin-bottom:4px}
+.feats span{font-size:15.5px}
+.get{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;margin-bottom:28px}
+.app .btn{border-color:#000;color:#000}
+.app .btn.fill{background:#000;color:#fff}
+.app .btn:hover{background:#fff;border-color:#fff;color:#000}
+.btn[aria-disabled=true]{opacity:.55;pointer-events:none}
+.how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.how div{background:#fff;padding:16px 18px}
+.how ol{margin:6px 0 0;padding-left:20px;font-size:15px}
+@media(max-width:860px){.appg{grid-template-columns:minmax(0,1fr)}.phone{order:2}}
+@media(max-width:520px){.feats,.how{grid-template-columns:minmax(0,1fr)}}
+
+/* about */
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.me{display:flex;gap:18px;align-items:center}
+.me img{width:84px;height:84px;border-radius:50%}
+.me b{font-size:24px;font-weight:600;display:block;line-height:1.1}
+.me span{color:var(--mute);font-size:15px}
+.bio{font-size:20px;margin:24px 0 18px}
+.ab p{margin:0 0 18px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stats div{border-top:1px solid var(--ink);padding-top:12px}
+.stats b{display:block;white-space:nowrap;font-size:clamp(28px,3vw,44px);font-weight:500;line-height:1;letter-spacing:-.03em}
+.stats div:first-child b{color:var(--skyt)}
+.stats span{font-size:13px;font-weight:800;text-transform:uppercase}
+@media(max-width:1100px){.ab{grid-template-columns:minmax(0,1fr)}}
+
+/* footer */
+footer{background:#000;color:#fff;padding-bottom:140px}
+.mosaic{display:flex;flex-wrap:wrap;gap:0}
+.mosaic img{width:calc(100% / 7);aspect-ratio:1;object-fit:cover}
+.mosaic img:nth-child(3n+1){border-radius:999px 999px 0 0}
+.mosaic img:nth-child(3n+2){border-radius:50%}
+footer .row{display:flex;gap:12px 28px;flex-wrap:wrap;justify-content:space-between;padding:32px max(24px,4vw) 0;font-size:13px;font-weight:800;text-transform:uppercase}
+footer .row a{text-decoration:none}
+footer .row a:hover{color:var(--sky)}
+@media(max-width:700px){footer{padding-bottom:40px}}
+
+/* player */
+dialog{border:0;padding:0;background:#000;color:#fff;width:min(1000px,94vw);max-height:92vh;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.88)}
+.pv{position:relative;display:grid;place-items:center}
+.pv video,.pv img{width:100%;max-height:72vh;object-fit:contain;background:#000}
+.pv .play{position:absolute;width:72px;height:72px;border-radius:50%;background:var(--sky);display:grid;place-items:center}
+.pv .play::before{content:"";border-left:22px solid #000;border-block:14px solid transparent;margin-left:6px}
+.dl{display:flex;gap:12px 20px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:16px 20px}
+.dl h3{font-size:20px}
+.dl h3 span{display:block;font-size:16px;font-weight:400;color:#bbb}
+.dl .acts{display:flex;gap:8px;flex-wrap:wrap}
+.dl .btn{border-color:#fff;color:#fff}
+.dl .btn.fill{border-color:var(--sky);color:#000}
+.dl .btn:hover{background:#fff;color:#000}
+
+@media(prefers-reduced-motion:reduce){.shot img,.cap,.cue{transition:none}.film:hover img.fg{transform:none}}
+
+/* edit mode */
+.ebtn{position:fixed;top:16px;right:calc(max(16px,2vw) + 52px);z-index:21;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--sky);color:#000;font-size:13px;font-weight:800;text-transform:uppercase;cursor:pointer}
+.ebar{display:none;position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:22;background:#000;color:#fff;border-radius:999px;padding:6px;gap:6px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:calc(100vw - 24px);flex-wrap:wrap;justify-content:center}
+.editing .ebar{display:flex}
+.ebar span{font-size:13px;font-weight:800;text-transform:uppercase;padding:0 10px}
+.ebar button{min-height:40px;padding:0 16px;border-radius:999px;border:0;background:#fff;color:#000;font-weight:600;cursor:pointer}
+.ebar button.k{background:var(--sky)}
+.editing .latest{display:none}
+.editing .film{outline:1px dashed var(--line);outline-offset:8px}
+.film.off{opacity:.45}
+.film.add .shot{display:grid;place-items:center;background:var(--sky)}
+.nocover{display:grid;place-items:center;width:100%;height:100%;color:#000;background:var(--sky);font-weight:600}
+.film u{color:var(--skyt);font-weight:600}
+.edd{background:var(--bg);color:var(--ink);width:min(620px,94vw);padding:0;max-height:92vh}
+.edd form{padding:22px}
+.edd h3{font-size:24px;margin-bottom:14px}
+.fl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fl label{display:grid;gap:4px;font-size:13px;font-weight:800;text-transform:uppercase}
+.fl .w{grid-column:1/-1}
+.fl input,.fl select{font:inherit;font-size:16px;font-weight:400;text-transform:none;min-height:44px;padding:8px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;width:100%}
+.fl input[type=file]{padding:9px}
+.fl .chk{display:flex;align-items:center;gap:10px;text-transform:none;font-weight:500;font-size:15px}
+.fl .chk input{width:22px;min-height:22px}
+.fl small{font-weight:400;text-transform:none;color:var(--mute);font-size:13px}
+.prev{display:flex;gap:12px;align-items:center;font-size:14px;color:var(--mute)}
+.prev img{width:120px;aspect-ratio:16/9;object-fit:cover}
+.eda{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.eda .sp{flex:1}
+.eda .del{border-color:#c62828;color:#c62828}
+.stat{min-height:1.5em;margin:12px 0 0;font-size:14.5px}
+@media(max-width:520px){.fl{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.ebtn{top:auto;bottom:16px;right:16px}.editing .ebtn{display:none}.stage{width:min(88vw,(100svh - 300px)*.75);aspect-ratio:3/4;top:calc(50% - 40px)}.grid{gap:40px 20px}}
+</style>
+</head>
+<body>
+<a class="brand" href="#top" aria-label="Ai by PSA, back to top"><b>AI BY PSA</b><span>Short Myanmar horror films and animations, made with AI.</span></a>
+<a class="tt" href="https://www.tiktok.com/@aibypsa" target="_blank" rel="noopener" aria-label="Ai by PSA on TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.1-2.8V9a6.2 6.2 0 1 0 5.4 6.2V8.6a7.6 7.6 0 0 0 4.4 1.4V6.7a4.4 4.4 0 0 1-4.4-4.4z"/></svg></a>
+<nav class="menu" aria-label="Main">
+  <a href="#films">Films</a>
+  <a href="#watched" class="opt">Most watched</a>
+  <a href="#app">App</a>
+  <a href="#about">About</a>
+  <a href="https://www.tiktok.com/@aibypsa" target="_blank" rel="noopener" class="gap">TikTok : @aibypsa</a>
+</nav>
+<button class="ebtn" id="editBtn" type="button" hidden>Edit site</button>
+<div class="ebar" role="toolbar" aria-label="Editing"><span>Editing</span><button class="k" type="button" id="eb-add">+ Add film</button><button type="button" id="eb-site">Site settings</button><button type="button" id="eb-done">Done</button></div>
+<div class="latest" id="lt">
+  <img id="lt-img" src="" alt="">
+  <div><span class="lbl"><i></i>Latest</span><b id="lt-en"></b><span lang="my" id="lt-my"></span><span id="lt-date"></span></div>
+  <button class="x" type="button" id="lx" aria-label="Hide latest film">×</button>
+</div>
+
+<main id="top">
+  <section class="hero" id="hero" aria-label="Collage of a film still that comes together as you scroll">
+    <div class="stick">
+      <div id="decor"></div>
+      <div class="stage" id="stage"></div>
+      <div class="cap" id="cap">
+        <p><span id="cap-en"></span> · <span lang="my" id="cap-my"></span> · latest film</p>
+        <button class="btn fill" type="button" id="capWatch" data-id="">Watch</button>
+        <a class="btn" href="#films">All films</a>
+      </div>
+      <div class="cue" id="cue">Scroll down</div>
+    </div>
+  </section>
+
+  <section class="blk" id="films">
+    <div class="wrap">
+      <div class="sh">
+        <p class="lbl">[ 01 ] Films</p>
+        <div>
+          <h2 id="fh"></h2>
+          <div class="tabs" id="tabs" role="group" aria-label="Filter films"></div>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="blk" id="watched" style="padding-top:0">
+    <div class="wrap">
+      <div class="sh">
+        <p class="lbl">[ 02 ] Most watched</p>
+        <h2 id="wh"></h2>
+      </div>
+      <div class="chart" id="chart"></div>
+      <p class="note">Views on TikTok, counted on 14 December 2026.</p>
+    </div>
+  </section>
+
+  <section class="blk app" id="app">
+    <div class="wrap">
+      <div class="sh">
+        <p class="lbl">[ 03 ] Foryou app</p>
+        <div><h2>Foryou: short drama series, made for your phone.</h2><p>Our app for watching series episode by episode. Swipe through it like your feed, then add it to your home screen.</p></div>
+      </div>
+      <div class="appg">
+        <div class="phone" role="img" aria-label="Illustration of the Foryou app on a phone, playing episode 1 of a series">
+          <div class="scr">
+            <img src="media/7707453633410911496.jpg" alt="">
+            <div class="top">Foryou<span>EP 1 · Free</span></div>
+            <div class="side"><i></i><i></i><i></i></div>
+            <div class="cp"><b>Star</b>Swipe up for the next episode</div>
+            <div class="prog"></div>
+          </div>
+        </div>
+        <div>
+          <ul class="feats">
+            <li><b>Watch free</b><span>The first episodes of every series are free. No account needed.</span></li>
+            <li><b>Get hooked</b><span>Swipe up for the next episode, just like your feed.</span></li>
+            <li><b>Unlock the series</b><span>One payment unlocks every episode of a series, forever.</span></li>
+            <li><b>Binge anywhere</b><span>React, comment, save for later and watch offline.</span></li>
+          </ul>
+          <div class="get">
+            <a class="btn fill" id="appLink" href="#" target="_blank" rel="noopener">Get the Foryou app</a>
+            <span id="appUrl"></span>
+          </div>
+          <div class="how">
+            <div><span class="lbl">iPhone</span><ol><li>Open the link in Safari.</li><li>Tap Share.</li><li>Tap Add to Home Screen.</li></ol></div>
+            <div><span class="lbl">Android</span><ol><li>Open the link in Chrome.</li><li>Tap the ⋮ menu.</li><li>Tap Install app or Add to Home screen.</li></ol></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="about">
+    <div class="wrap">
+      <div class="sh">
+        <p class="lbl">[ 04 ] About</p>
+        <div class="ab">
+          <div>
+            <div class="me"><img src="media/avatar.jpg" alt="Ai by PSA logo"><div><b>Ai by PSA</b><span>@aibypsa on TikTok</span></div></div>
+            <p class="bio" lang="my">တစ်ခုခုရခဲ့ရင် အဆင်ပြေရင် follow ပေးပါ‼️</p>
+            <p>Ai by PSA makes short horror films set in Myanmar: last trains, empty classrooms, flooded streets and mirrors that look back. There are also gentler animations, such as Monster and Star.</p>
+            <a class="btn fill" href="https://www.tiktok.com/@aibypsa" target="_blank" rel="noopener">Follow on TikTok</a>
+          </div>
+          <div class="stats">
+            <div><b id="st-f"></b><span>Followers</span></div>
+            <div><b id="st-l"></b><span>Likes</span></div>
+            <div><b id="st-n"></b><span>Films</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="mosaic" id="mosaic" aria-hidden="true"></div>
+  <div class="row">
+    <span>© 2026 Ai by PSA</span>
+    <a href="https://www.tiktok.com/@aibypsa" target="_blank" rel="noopener">TikTok : @aibypsa</a>
+    <a href="#top">Page top ↑</a>
+  </div>
+</footer>
+
+<dialog id="ed" class="edd" aria-labelledby="ed-title">
+  <form id="ed-form" novalidate>
+    <h3 id="ed-title">Edit film</h3>
+    <div class="fl">
+      <label>English title<input id="ed-en" type="text" autocomplete="off"></label>
+      <label>Burmese title<input id="ed-my" type="text" lang="my" autocomplete="off"></label>
+      <label>Type<select id="ed-kind"><option>Horror</option><option>Animation</option><option>Drama</option><option>Other</option></select></label>
+      <label>Date<input id="ed-date" type="date"></label>
+      <label>Views<input id="ed-views" type="number" min="0" step="1" inputmode="numeric"></label>
+      <label>TikTok link<input id="ed-tiktok" type="url" placeholder="https://www.tiktok.com/@aibypsa/video/…"></label>
+      <div class="w prev" id="ed-prev"></div>
+      <label class="w">Cover image<input id="ed-cover" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><small>JPEG, PNG or WebP, up to 32 MB.</small></label>
+      <label class="w">Video<input id="ed-video" type="file" accept="video/mp4,video/webm"><small id="ed-vnow"></small><small>MP4 or WebM, up to 32 MB.</small></label>
+      <label class="w chk"><input id="ed-hidden" type="checkbox">Hide this film from visitors</label>
+    </div>
+    <p class="stat" id="ed-status" role="status"></p>
+    <div class="eda"><button class="btn del" type="button" id="ed-del">Delete film</button><span class="sp"></span><button class="btn" type="button" id="ed-cancel">Cancel</button><button class="btn fill" type="submit" id="ed-save">Save</button></div>
+  </form>
+</dialog>
+
+<dialog id="sd" class="edd" aria-labelledby="sd-title">
+  <form id="sd-form" novalidate>
+    <h3 id="sd-title">Site settings</h3>
+    <div class="fl">
+      <label class="w">Foryou app link<input id="sd-app" type="url" placeholder="https://…"></label>
+      <label class="w">Latest film (top of page)<select id="sd-latest"></select></label>
+      <label>Followers<input id="sd-f" type="text"></label>
+      <label>Likes<input id="sd-l" type="text"></label>
+    </div>
+    <p class="stat" id="sd-status" role="status"></p>
+    <div class="eda"><span class="sp"></span><button class="btn" type="button" id="sd-cancel">Cancel</button><button class="btn fill" type="submit">Save</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlg" aria-label="Film player">
+  <div class="pv" id="pv"></div>
+  <div class="dl">
+    <h3 id="dt"></h3>
+    <div class="acts">
+      <a class="btn fill" id="dtk" href="#" target="_blank" rel="noopener">Watch on TikTok</a>
+      <button class="btn" type="button" id="dx">Close</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+{
+// ---------- built-in films: shown until the shared database answers
+const dFromId=id=>{const d=new Date(Number(BigInt(id)>>32n)*1000);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const BUILTIN=[
+['7713252104877509906','ရေချိူးခန်း','The Bathroom','Horror',496,0],
+['7712470385933045000','လူပျောက်ကြော်ညာ','Missing Person Notice','Horror',334,1],
+['7711753385459895570','ပြတင်းပေါက်ထဲကအိမ်','The House in the Window','Horror',134,0],
+['7711205277604859143','ကျောင်း','School','Horror',4661,0],
+['7710266938659769618','နောက်ဆုံးရထား','The Last Train','Horror',431,0],
+['7709894113419644168','အသက်ရှူရပ်တန့်သွားခဲ့သော လမ်း','The Street That Stopped Breathing','Horror',264,0],
+['7709510083914272006','လူမရှိတဲ့ကုလားထိုင်','The Empty Chair','Horror',312,0],
+['7709170142378429704','တခြားသူငါ','The Other Me','Horror',341,0],
+['7708612567928720658','ဘီလူး','Monster','Animation',555,1],
+['7707453633410911496','ကြယ်','Star','Animation',334,1],
+['7593709877504003335','ညဘက် ရေချိုးခန်း','Night Shower','Horror',157200,1],
+['7545116747943136520','ကြောက်တတ်သူများမကြည့်ရ','Not for the Faint-Hearted','Horror',110700,0],
+['7543542671738998024','ဘာလဲဟ','What Was That?','Horror',777700,0]
+].map(([id,my,en,kind,views,tall])=>({id,my,en,kind,views,tall:!!tall,date:dFromId(id),cover:'media/'+id+'.jpg',tiktok:'https://www.tiktok.com/@aibypsa/video/'+id,hidden:false}));
+
+let films=BUILTIN.slice();
+let site={appUrl:'',latestId:'',followers:'6,595',likes:'48.3K'};
+let db=null,assets=null,canEdit=false,editing=false,dbEmpty=false;
+const KINDS=['Horror','Animation','Drama','Other'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pd=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null};
+const fmtD=s=>{const d=pd(s);return d?d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):''};
+const fmtV=v=>{v=Number(v)||0;return v>=1000?(v/1000).toFixed(v>=100000?0:1).replace(/\.0$/,'')+'K':String(v)};
+const blob=id=>'/_blob/'+encodeURIComponent(id);
+const coverSrc=f=>f.coverAsset?blob(f.coverAsset):(/^media\/[\w.-]+$/.test(f.cover||'')?f.cover:'');
+const videoSrc=f=>f.videoAsset?blob(f.videoAsset):(/^\d+$/.test(f.id)?'media/'+f.id+'.mp4':'');
+const tkUrl=f=>/^https:\/\//i.test(f.tiktok||'')?f.tiktok:'https://www.tiktok.com/@aibypsa';
+const visible=()=>films.filter(f=>editing||!f.hidden).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+const byId=id=>films.find(f=>f.id===id);
+const latest=()=>{const l=byId(site.latestId);return l&&!l.hidden?l:visible().filter(f=>!f.hidden)[0]};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- hero collage: pieces of one still [x,y,w,h,shape] in % of the stage
+const pieces=[[0,0,36,50,'q'],[27,0,30,44,'a'],[52,0,48,40,''],[70,18,30,52,'c'],[0,38,28,62,'d'],[20,28,34,52,'c'],[44,26,32,56,'p'],[56,56,44,44,''],[16,64,40,36,'a'],[0,80,22,20,''],[36,6,22,38,'p'],[82,58,18,42,'a'],[64,36,22,30,'l']];
+let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+const stage=$('stage');
+const P=pieces.map(([x,y,w,h,s])=>{
+  const el=document.createElement('div');el.className='pc'+(s?' s-'+s:'');
+  Object.assign(el.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%'});
+  const im=document.createElement('img');im.alt='';
+  Object.assign(im.style,{width:(1e4/w)+'%',height:(1e4/h)+'%',left:(-x/w*100)+'%',top:(-y/h*100)+'%'});
+  el.appendChild(im);stage.appendChild(el);
+  const cx=x+w/2-50,cy=y+h/2-50;
+  return{el,im,dx:cx*1.6+(rnd()-.5)*90,dy:cy*1.9+(rnd()-.5)*110,r:(rnd()-.5)*140,s:.55+rnd()*.35};
+});
+const decorPos=[[-4,14,16,22,'c'],[86,8,14,30,'p'],[-3,44,12,24,'a'],[88,60,16,24,'c'],[30,-6,12,14,'q'],[62,84,8,22,'a'],[26,88,14,12,'']];
+const dw=$('decor');
+const D=decorPos.map(([l,t,w,h,s],k)=>{const el=document.createElement('div');el.className='dc'+(s?' s-'+s:'');Object.assign(el.style,{left:l+'vw',top:t+'vh',width:w+'vw',height:h+'vh'});const im=document.createElement('img');im.alt='';el.appendChild(im);dw.appendChild(el);return{el,im,r:(k%2?1:-1)*(10+k*7),d:k%2?1:-1}});
+const hero=$('hero'),cap=$('cap'),cue=$('cue');
+const appSec=$('app'),chromeEls=['.brand','.tt','.menu'].map(s=>document.querySelector(s));
+const chrome=()=>{const a=appSec.getBoundingClientRect();chromeEls.forEach(el=>{const b=el.getBoundingClientRect();el.classList.toggle('sky',b.bottom>a.top&&b.top<a.bottom)})};
+const ease=t=>1-(1-t)**3;
+let ticking=false;
+const draw=()=>{
+  ticking=false;
+  const range=hero.offsetHeight-innerHeight;
+  const raw=reduce?1:Math.min(1,Math.max(0,(scrollY-hero.offsetTop)/(range*.8)));
+  const q=1-ease(raw);
+  P.forEach(p=>{p.el.style.transform=`translate(${p.dx*q}%,${p.dy*q}%) rotate(${p.r*q}deg) scale(${1-(1-p.s)*q})`});
+  D.forEach(d=>{d.el.style.transform=`translateY(${-(raw*60)*d.d}px) rotate(${d.r*(1-raw*.5)}deg)`;d.el.style.opacity=String(1-raw*.6)});
+  chrome();cap.classList.toggle('on',raw>.92);cue.style.opacity=String(raw<.1?1:0);
+};
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(draw)}},{passive:true});
+addEventListener('resize',draw);
+
+// ---------- rendering
+let kind='All';
+try{kind=localStorage.getItem('psa-kind')||'All'}catch(e){}
+const shapes=['','s-a','',''];
+const shot=(f,k)=>{const src=esc(coverSrc(f));return`<span class="shot${f.tall?' tall':''} ${shapes[k%4]}">${f.tall&&src?`<img class="bgb" src="${src}" alt="">`:''}${src?`<img class="fg" src="${src}" alt="" loading="lazy">`:'<span class="nocover">No cover yet</span>'}</span>`};
+const renderGrid=()=>{
+  const list=visible();
+  const kinds=['All',...KINDS.filter(k=>list.some(f=>f.kind===k))];
+  if(!kinds.includes(kind))kind='All';
+  $('tabs').innerHTML=kinds.map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===kind}">${k} (${k==='All'?list.length:list.filter(f=>f.kind===k).length})</button>`).join('');
+  const shown=list.filter(f=>kind==='All'||f.kind===kind);
+  $('grid').innerHTML=(editing?`<button class="film add" type="button" id="addFilm"><span class="shot"><span class="nocover">+ Add a film</span></span><h3>Add a film</h3></button>`:'')+
+    shown.map((f,k)=>`<button class="film${f.hidden?' off':''}" type="button" data-id="${esc(f.id)}">${shot(f,k)}<span class="meta"><b>${esc(f.kind)}</b>${esc(fmtD(f.date))} · ${fmtV(f.views)} views${f.hidden?' · Hidden':''}${editing?' · <u>Edit</u>':''}</span><h3>${esc(f.en)}<span lang="my">${esc(f.my)}</span></h3></button>`).join('');
+  const n=list.filter(f=>!f.hidden).length;
+  $('fh').textContent=`${n} short film${n===1?'':'s'} from Myanmar, newest first. Choose one to watch it.`;
+  $('st-n').textContent=n;
+};
+const renderChart=()=>{
+  const top=visible().filter(f=>!f.hidden).sort((a,b)=>(b.views||0)-(a.views||0));
+  const max=Math.max(1,top[0]?.views||0);
+  $('chart').innerHTML=top.map(f=>`<button class="bar" type="button" data-id="${esc(f.id)}"><span class="n">${esc(f.en)}</span><span class="t"><i style="width:${Math.max(.4,(f.views||0)/max*100)}%"></i></span><span class="v">${fmtV(f.views)}</span></button>`).join('');
+  const wh=$('wh');
+  if(!top.length){wh.textContent='No films yet.';return}
+  const rest=top.slice(1).reduce((s,f)=>s+(Number(f.views)||0),0);
+  wh.innerHTML=`<span lang="my">${esc(top[0].my)}</span> has about ${fmtV(top[0].views)} views, ${top[0].views>rest?'more than all the other films together.':'the most of any film.'}`;
+};
+const renderLatest=()=>{
+  const f=latest();
+  const src=f?coverSrc(f):'';
+  P.forEach(p=>{if(p.im.getAttribute('src')!==src)p.im.src=src});
+  const others=visible().filter(x=>!x.hidden&&x!==f&&coverSrc(x));
+  D.forEach((d,k)=>{const o=others[k%Math.max(1,others.length)];const s=o?coverSrc(o):'';d.el.hidden=!s;if(s&&d.im.getAttribute('src')!==s)d.im.src=s});
+  $('lt').hidden=!f||$('lt').dataset.closed==='1';
+  if(!f){cap.querySelector('p').textContent='';return}
+  $('lt-img').src=src;$('lt-en').textContent=f.en;$('lt-my').textContent=f.my;$('lt-date').textContent=fmtD(f.date);
+  $('lt').dataset.id=f.id;$('capWatch').dataset.id=f.id;
+  $('cap-en').textContent=f.en;$('cap-my').textContent=f.my;
+};
+const renderSite=()=>{
+  const al=$('appLink'),ok=/^https:\/\//i.test(site.appUrl||'');
+  if(ok){al.href=site.appUrl;al.textContent='Get the Foryou app';al.removeAttribute('aria-disabled');$('appUrl').textContent=site.appUrl.replace(/^https:\/\//i,'')}
+  else{al.removeAttribute('href');al.textContent='Link coming soon';al.setAttribute('aria-disabled','true');$('appUrl').textContent=''}
+  $('st-f').textContent=site.followers||'';$('st-l').textContent=site.likes||'';
+};
+const renderMosaic=()=>{$('mosaic').innerHTML=visible().filter(f=>!f.hidden&&coverSrc(f)).slice(0,7).map(f=>`<img src="${esc(coverSrc(f))}" alt="" loading="lazy">`).join('')};
+const renderAll=()=>{renderGrid();renderChart();renderLatest();renderSite();renderMosaic();draw()};
+
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;kind=b.dataset.k;try{localStorage.setItem('psa-kind',kind)}catch(e){}renderGrid()});
+try{if(sessionStorage.getItem('psa-lx'))$('lt').dataset.closed='1'}catch(e){}
+$('lx').addEventListener('click',e=>{e.stopPropagation();$('lt').hidden=true;$('lt').dataset.closed='1';try{sessionStorage.setItem('psa-lx','1')}catch(e){}});
+renderAll();
+
+// ---------- player
+const dlg=$('dlg'),pv=$('pv');
+const fallback=f=>{const s=esc(coverSrc(f));pv.innerHTML=`${s?`<img src="${s}" alt="">`:''}<a class="play" href="${esc(tkUrl(f))}" target="_blank" rel="noopener" aria-label="Watch on TikTok"></a>`};
+const openPlayer=id=>{
+  const f=byId(id);if(!f)return;
+  $('dt').innerHTML=`${esc(f.en)}<span lang="my">${esc(f.my)}</span>`;
+  $('dtk').href=tkUrl(f);
+  pv.innerHTML='';
+  const vs=videoSrc(f);
+  if(!vs){fallback(f)}else{
+    const v=document.createElement('video');
+    v.controls=true;v.playsInline=true;const c=coverSrc(f);if(c)v.poster=c;
+    v.addEventListener('error',()=>fallback(f));
+    v.src=vs;pv.appendChild(v);
+    const p=v.play();if(p&&p.catch)p.catch(()=>{});
+  }
+  dlg.showModal?dlg.showModal():dlg.setAttribute('open','');
+};
+const closePlayer=()=>{pv.innerHTML='';dlg.close?dlg.close():dlg.removeAttribute('open')};
+$('dx').addEventListener('click',closePlayer);
+dlg.addEventListener('click',e=>{if(e.target===dlg)closePlayer()});
+dlg.addEventListener('close',()=>{pv.innerHTML=''});
+
+// ---------- editor
+const ed=$('ed'),es=$('ed-status');
+let cur=null,delArm=false;
+const openEditor=f=>{
+  cur=f?{...f}:{id:'f'+Date.now().toString(36),en:'',my:'',kind:'Horror',date:'',views:0,tiktok:'',tall:false,hidden:false,isNew:true};
+  $('ed-title').textContent=f?'Edit film':'Add a film';
+  $('ed-en').value=cur.en||'';$('ed-my').value=cur.my||'';$('ed-kind').value=KINDS.includes(cur.kind)?cur.kind:'Other';
+  $('ed-date').value=cur.date||'';$('ed-views').value=cur.views||0;$('ed-tiktok').value=cur.tiktok||'';$('ed-hidden').checked=!!cur.hidden;
+  $('ed-cover').value='';$('ed-video').value='';
+  const c=coverSrc(cur);$('ed-prev').innerHTML=c?`<img src="${esc(c)}" alt="Current cover">`:'<span>No cover yet</span>';
+  $('ed-vnow').textContent=cur.videoAsset?'A video is uploaded. Choose a file to replace it.':'No video uploaded yet: the film opens on TikTok.';
+  $('ed-del').hidden=!f;$('ed-del').textContent='Delete film';delArm=false;
+  es.textContent='';$('ed-save').disabled=false;
+  ed.showModal?ed.showModal():ed.setAttribute('open','');
+};
+const isTall=file=>new Promise(res=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{res(i.naturalHeight>i.naturalWidth);URL.revokeObjectURL(u)};i.onerror=()=>{res(false);URL.revokeObjectURL(u)};i.src=u});
+const MAX=32*1024*1024;
+const clean=o=>{const r={};for(const k of ['id','en','my','kind','date','views','tiktok','tall','hidden','cover','coverAsset','videoAsset'])if(o[k]!==undefined)r[k]=o[k];return r};
+$('ed-cover').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);$('ed-prev').innerHTML=`<img src="${u}" alt="New cover">`});
+$('ed-form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!db){es.textContent='Saving works on the published page, signed in as its owner.';return}
+  const en=$('ed-en').value.trim(),my=$('ed-my').value.trim();
+  if(!en&&!my){es.textContent='Give the film a title.';return}
+  const tk=$('ed-tiktok').value.trim();
+  if(tk&&!/^https:\/\//i.test(tk)){es.textContent='The TikTok link must start with https://';return}
+  const cf=$('ed-cover').files[0],vf=$('ed-video').files[0];
+  if(cf&&cf.size>MAX||vf&&vf.size>MAX){es.textContent='Each file must be 32 MB or smaller.';return}
+  if((cf||vf)&&!assets){es.textContent='Only the owner can upload files.';return}
+  $('ed-save').disabled=true;
+  try{
+    const out={...cur,en,my,kind:$('ed-kind').value,date:$('ed-date').value,views:Math.max(0,Number($('ed-views').value)||0),tiktok:tk,hidden:$('ed-hidden').checked};
+    if(cf){es.textContent='Uploading cover…';const a=await assets.upload(cf);out.coverAsset=a.id;out.tall=await isTall(cf)}
+    if(vf){es.textContent='Uploading video… this can take a minute.';const a=await assets.upload(vf);out.videoAsset=a.id}
+    es.textContent='Saving…';
+    if(dbEmpty){for(const b of BUILTIN)if(b.id!==out.id)await db.doc('films/'+b.id).set(clean(b));dbEmpty=false}
+    await db.doc('films/'+out.id).set(clean(out));
+    ed.close?ed.close():ed.removeAttribute('open');
+  }catch(err){es.textContent='Not saved: '+(err&&err.message?err.message:'something went wrong')+'. Try again.';$('ed-save').disabled=false}
+});
+$('ed-del').addEventListener('click',async()=>{
+  if(!delArm){delArm=true;$('ed-del').textContent='Tap again to delete';return}
+  if(!db||!cur)return;
+  try{es.textContent='Deleting…';if(dbEmpty){for(const b of BUILTIN)if(b.id!==cur.id)await db.doc('films/'+b.id).set(clean(b));dbEmpty=false}await db.doc('films/'+cur.id).delete();ed.close()}
+  catch(err){es.textContent='Not deleted: '+(err&&err.message?err.message:'something went wrong')}
+});
+$('ed-cancel').addEventListener('click',()=>ed.close?ed.close():ed.removeAttribute('open'));
+
+// ---------- site settings
+const sd=$('sd');
+const openSettings=()=>{
+  $('sd-app').value=site.appUrl||'';$('sd-f').value=site.followers||'';$('sd-l').value=site.likes||'';
+  $('sd-latest').innerHTML='<option value="">Newest film</option>'+visible().filter(f=>!f.hidden).map(f=>`<option value="${esc(f.id)}">${esc(f.en||f.my)}</option>`).join('');
+  $('sd-latest').value=site.latestId||'';$('sd-status').textContent='';
+  sd.showModal?sd.showModal():sd.setAttribute('open','');
+};
+$('sd-form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!db){$('sd-status').textContent='Saving works on the published page, signed in as its owner.';return}
+  const app=$('sd-app').value.trim();
+  if(app&&!/^https:\/\//i.test(app)){$('sd-status').textContent='The app link must start with https://';return}
+  try{$('sd-status').textContent='Saving…';await db.doc('site/main').set({appUrl:app,latestId:$('sd-latest').value,followers:$('sd-f').value.trim(),likes:$('sd-l').value.trim()});sd.close()}
+  catch(err){$('sd-status').textContent='Not saved: '+(err&&err.message?err.message:'something went wrong')}
+});
+$('sd-cancel').addEventListener('click',()=>sd.close?sd.close():sd.removeAttribute('open'));
+
+// ---------- edit mode
+const setEditing=on=>{editing=on;document.body.classList.toggle('editing',on);$('editBtn').textContent=on?'Done editing':'Edit site';renderAll()};
+$('editBtn').addEventListener('click',()=>setEditing(!editing));
+$('eb-add').addEventListener('click',()=>openEditor(null));
+$('eb-site').addEventListener('click',openSettings);
+$('eb-done').addEventListener('click',()=>setEditing(false));
+
+document.addEventListener('click',e=>{
+  if(e.target.closest('#lx'))return;
+  if(e.target.closest('#addFilm')){openEditor(null);return}
+  const b=e.target.closest('[data-id]');if(!b)return;
+  if(editing&&b.classList.contains('film'))openEditor(byId(b.dataset.id));
+  else openPlayer(b.dataset.id);
+});
+
+// ---------- shared data (published page only)
+(async()=>{
+  const c=window.claude;if(!c||!c.use)return;
+  try{
+    const u=await c.use('user');
+    canEdit=u?!!(await u.isOwner()):false;
+    if(canEdit)$('editBtn').hidden=false;
+  }catch(e){}
+  if(canEdit){try{assets=await c.use('assets')}catch(e){assets=null}}
+  try{db=await c.use('db')}catch(e){db=null}
+  if(!db)return;
+  db.collection('films').onSnapshot(snap=>{
+    if(snap.docs.length){films=snap.docs.map(d=>{const x=d.data();return{...x,id:x.id||d.id,views:Number(x.views)||0,tall:!!x.tall,hidden:!!x.hidden}});dbEmpty=false}
+    else if(!(snap.metadata&&snap.metadata.fromCache)){dbEmpty=true}
+    renderAll();
+  },()=>{});
+  db.doc('site/main').onSnapshot(s=>{if(s.exists){site={...site,...s.data()};renderAll()}},()=>{});
+})();
+}
+</script>
+</body>
+</html>
