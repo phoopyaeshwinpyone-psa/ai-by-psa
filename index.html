@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ai by PSA</title>
-<meta name="claude:search" content="The website of Ai by PSA, a creator of short Myanmar horror films and animations made with AI. Minimal white collage design in sky blue, black and white: a film still cut into circles, arches and strips that reassemble as you scroll, a tiny fixed menu, a filterable film grid that opens a player or TikTok, a most-watched bar chart, a download section for the Foryou short-drama app, an about section, and an owner login with an edit mode for uploading covers and videos and changing titles. Also a filmography, video portfolio or TikTok creator page.">
+<meta name="claude:search" content="The website of Ai by PSA, a creator of short Myanmar horror films and animations made with AI. Minimal white collage design in sky blue, black and white: a film still cut into circles, arches and strips that reassemble as you scroll, a tiny fixed menu, a filterable film grid that opens a player or TikTok, a most-watched bar chart, a section linking to the Foryou short-drama site, an about section, and an owner login with an edit mode for uploading covers and videos and changing titles. Also a filmography, video portfolio or TikTok creator page.">
 <meta name="description" content="Ai by PSA makes short Myanmar horror films and animations with AI. Watch The Last Train, School, The Other Me, Monster, Star and more, and follow @aibypsa on TikTok.">
 <link rel="canonical" href="https://phoopyaeshwinpyone-psa.github.io/ai-by-psa/">
 <meta property="og:url" content="https://phoopyaeshwinpyone-psa.github.io/ai-by-psa/">
@@ -228,7 +228,7 @@ dialog::backdrop{background:rgba(0,0,0,.88)}
 <nav class="menu" aria-label="Main">
   <a href="#films">Films</a>
   <a href="#watched" class="opt">Most watched</a>
-  <a href="#app">App</a>
+  <a href="#app">Foryou</a>
   <a href="#about">About</a>
   <a href="https://www.tiktok.com/@aibypsa" target="_blank" rel="noopener" class="gap">TikTok : @aibypsa</a>
 </nav>
@@ -281,11 +281,11 @@ dialog::backdrop{background:rgba(0,0,0,.88)}
   <section class="blk app" id="app">
     <div class="wrap">
       <div class="sh">
-        <p class="lbl">[ 03 ] Foryou app</p>
-        <div><h2>Foryou: short drama series, made for your phone.</h2><p>Our app for watching series episode by episode. Swipe through it like your feed, then add it to your home screen.</p></div>
+        <p class="lbl">[ 03 ] Foryou</p>
+        <div><h2>Foryou: watch our series online. No download needed.</h2><p>Our own website for watching series episode by episode, on your phone or laptop. Open it in any browser, watch, and buy, right there.</p></div>
       </div>
       <div class="appg">
-        <div class="phone" role="img" aria-label="Illustration of the Foryou app on a phone, playing episode 1 of a series">
+        <div class="phone" role="img" aria-label="Illustration of the Foryou site on a phone, playing episode 1 of a series">
           <div class="scr">
             <img src="media/7707453633410911496.jpg" alt="">
             <div class="top">Foryou<span>EP 1 · Free</span></div>
@@ -299,16 +299,13 @@ dialog::backdrop{background:rgba(0,0,0,.88)}
             <li><b>Watch free</b><span>The first episodes of every series are free. No account needed.</span></li>
             <li><b>Get hooked</b><span>Swipe up for the next episode, just like your feed.</span></li>
             <li><b>Unlock the series</b><span>One payment unlocks every episode of a series, forever.</span></li>
-            <li><b>Binge anywhere</b><span>React, comment, save for later and watch offline.</span></li>
+            <li><b>Binge anywhere</b><span>React, comment and save for later. Works on phone and laptop.</span></li>
           </ul>
           <div class="get">
-            <a class="btn fill" id="appLink" href="#" target="_blank" rel="noopener">Get the Foryou app</a>
+            <a class="btn fill" id="appLink" href="#" target="_blank" rel="noopener">▶ Watch on Foryou</a>
             <span id="appUrl"></span>
           </div>
-          <div class="how">
-            <div><span class="lbl">iPhone</span><ol><li>Open the link in Safari.</li><li>Tap Share.</li><li>Tap Add to Home Screen.</li></ol></div>
-            <div><span class="lbl">Android</span><ol><li>Open the link in Chrome.</li><li>Tap the ⋮ menu.</li><li>Tap Install app or Add to Home screen.</li></ol></div>
-          </div>
+          <p class="opt" style="margin-top:14px;font-size:14px;opacity:.75">Want the app? It's optional: on the Foryou site, tap <b>Download it (optional)</b> to add an icon to your home screen.</p>
         </div>
       </div>
     </div>
@@ -382,7 +379,7 @@ dialog::backdrop{background:rgba(0,0,0,.88)}
   <form id="sd-form" novalidate>
     <h3 id="sd-title">Site settings</h3>
     <div class="fl">
-      <label class="w">Foryou app link<input id="sd-app" type="url" placeholder="https://…"></label>
+      <label class="w">Foryou link<input id="sd-app" type="url" placeholder="https://…"></label>
       <label class="w">Latest film (top of page)<select id="sd-latest"></select></label>
       <label>Followers<input id="sd-f" type="text"></label>
       <label>Likes<input id="sd-l" type="text"></label>
@@ -520,7 +517,7 @@ const renderLatest=()=>{
 };
 const renderSite=()=>{
   const al=$('appLink'),ok=/^https:\/\//i.test(site.app_url||'');
-  if(ok){al.href=site.app_url;al.textContent='Get the Foryou app';al.removeAttribute('aria-disabled');$('appUrl').textContent=site.app_url.replace(/^https:\/\//i,'')}
+  if(ok){al.href=site.app_url;al.textContent='▶ Watch on Foryou';al.removeAttribute('aria-disabled');$('appUrl').textContent=site.app_url.replace(/^https:\/\//i,'')}
   else{al.removeAttribute('href');al.textContent='Link coming soon';al.setAttribute('aria-disabled','true');$('appUrl').textContent=''}
   $('st-f').textContent=site.followers||'';$('st-l').textContent=site.likes||'';
 };
