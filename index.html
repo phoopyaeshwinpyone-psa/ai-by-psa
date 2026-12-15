@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ai by PSA</title>
-<meta name="claude:search" content="The website of Ai by PSA, a creator of short Myanmar horror films and animations made with AI. Minimal white collage design in sky blue, black and white: a film still cut into circles, arches and strips that reassemble as you scroll, a tiny fixed menu, a filterable film grid that opens a player or TikTok, a most-watched bar chart, a download section for the Foryou short-drama app, an about section, and an edit mode where the owner uploads covers and videos and changes titles. Also a filmography, video portfolio or TikTok creator page.">
+<meta name="claude:search" content="The website of Ai by PSA, a creator of short Myanmar horror films and animations made with AI. Minimal white collage design in sky blue, black and white: a film still cut into circles, arches and strips that reassemble as you scroll, a tiny fixed menu, a filterable film grid that opens a player or TikTok, a most-watched bar chart, a download section for the Foryou short-drama app, an about section, and an owner login with an edit mode for uploading covers and videos and changing titles. Also a filmography, video portfolio or TikTok creator page.">
 <meta name="description" content="Ai by PSA makes short Myanmar horror films and animations with AI. Watch The Last Train, School, The Other Me, Monster, Star and more, and follow @aibypsa on TikTok.">
 <link rel="canonical" href="https://phoopyaeshwinpyone-psa.github.io/ai-by-psa/">
 <meta property="og:url" content="https://phoopyaeshwinpyone-psa.github.io/ai-by-psa/">
@@ -233,7 +233,7 @@ dialog::backdrop{background:rgba(0,0,0,.88)}
   <a href="https://www.tiktok.com/@aibypsa" target="_blank" rel="noopener" class="gap">TikTok : @aibypsa</a>
 </nav>
 <button class="ebtn" id="editBtn" type="button" hidden>Edit site</button>
-<div class="ebar" role="toolbar" aria-label="Editing"><span>Editing</span><button class="k" type="button" id="eb-add">+ Add film</button><button type="button" id="eb-site">Site settings</button><button type="button" id="eb-done">Done</button></div>
+<div class="ebar" role="toolbar" aria-label="Editing"><span>Editing</span><button class="k" type="button" id="eb-add">+ Add film</button><button type="button" id="eb-site">Site settings</button><button type="button" id="eb-done">Done</button><button type="button" id="eb-out">Sign out</button></div>
 <div class="latest" id="lt">
   <img id="lt-img" src="" alt="">
   <div><span class="lbl"><i></i>Latest</span><b id="lt-en"></b><span lang="my" id="lt-my"></span><span id="lt-date"></span></div>
@@ -341,6 +341,7 @@ dialog::backdrop{background:rgba(0,0,0,.88)}
   <div class="row">
     <span>© 2026 Ai by PSA</span>
     <a href="https://www.tiktok.com/@aibypsa" target="_blank" rel="noopener">TikTok : @aibypsa</a>
+    <a href="#" id="ownerLink">Owner login</a>
     <a href="#top">Page top ↑</a>
   </div>
 </footer>
@@ -356,12 +357,24 @@ dialog::backdrop{background:rgba(0,0,0,.88)}
       <label>Views<input id="ed-views" type="number" min="0" step="1" inputmode="numeric"></label>
       <label>TikTok link<input id="ed-tiktok" type="url" placeholder="https://www.tiktok.com/@aibypsa/video/…"></label>
       <div class="w prev" id="ed-prev"></div>
-      <label class="w">Cover image<input id="ed-cover" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><small>JPEG, PNG or WebP, up to 32 MB.</small></label>
-      <label class="w">Video<input id="ed-video" type="file" accept="video/mp4,video/webm"><small id="ed-vnow"></small><small>MP4 or WebM, up to 32 MB.</small></label>
+      <label class="w">Cover image<input id="ed-cover" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><small>JPEG, PNG or WebP, up to 50 MB.</small></label>
+      <label class="w">Video<input id="ed-video" type="file" accept="video/mp4,video/webm,video/quicktime"><small id="ed-vnow"></small><small>MP4, WebM or MOV, up to 50 MB.</small></label>
       <label class="w chk"><input id="ed-hidden" type="checkbox">Hide this film from visitors</label>
     </div>
     <p class="stat" id="ed-status" role="status"></p>
     <div class="eda"><button class="btn del" type="button" id="ed-del">Delete film</button><span class="sp"></span><button class="btn" type="button" id="ed-cancel">Cancel</button><button class="btn fill" type="submit" id="ed-save">Save</button></div>
+  </form>
+</dialog>
+
+<dialog id="lg" class="edd" aria-labelledby="lg-title">
+  <form id="lg-form" novalidate>
+    <h3 id="lg-title">Owner login</h3>
+    <div class="fl">
+      <label class="w">Email<input id="lg-email" type="email" autocomplete="username" required></label>
+      <label class="w">Password<input id="lg-pass" type="password" autocomplete="current-password" required></label>
+    </div>
+    <p class="stat" id="lg-status" role="status"></p>
+    <div class="eda"><span class="sp"></span><button class="btn" type="button" id="lg-cancel">Cancel</button><button class="btn fill" type="submit">Sign in</button></div>
   </form>
 </dialog>
 
@@ -390,9 +403,15 @@ dialog::backdrop{background:rgba(0,0,0,.88)}
   </div>
 </dialog>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 <script>
 {
-// ---------- built-in films: shown until the shared database answers
+// ---------- Supabase project (the publishable key is public by design)
+const SUPA_URL='https://ghwysbjakeurvnnsxwhh.supabase.co';
+const SUPA_KEY='sb_publishable_WtJNaMYtlL5drMiHbBCwMw_R3mSIQt8';
+const sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SUPA_URL,SUPA_KEY):null;
+
+// ---------- built-in films: shown until the database answers, or if it can't be reached
 const dFromId=id=>{const d=new Date(Number(BigInt(id)>>32n)*1000);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const BUILTIN=[
 ['7713252104877509906','ရေချိူးခန်း','The Bathroom','Horror',496,0],
@@ -408,24 +427,24 @@ const BUILTIN=[
 ['7593709877504003335','ညဘက် ရေချိုးခန်း','Night Shower','Horror',157200,1],
 ['7545116747943136520','ကြောက်တတ်သူများမကြည့်ရ','Not for the Faint-Hearted','Horror',110700,0],
 ['7543542671738998024','ဘာလဲဟ','What Was That?','Horror',777700,0]
-].map(([id,my,en,kind,views,tall])=>({id,my,en,kind,views,tall:!!tall,date:dFromId(id),cover:'media/'+id+'.jpg',tiktok:'https://www.tiktok.com/@aibypsa/video/'+id,hidden:false}));
+].map(([id,my,en,kind,views,tall])=>({id,my,en,kind,views,tall:!!tall,date:dFromId(id),cover:'media/'+id+'.jpg',video:'media/'+id+'.mp4',tiktok:'https://www.tiktok.com/@aibypsa/video/'+id,hidden:false}));
 
 let films=BUILTIN.slice();
-let site={appUrl:'',latestId:'',followers:'6,595',likes:'48.3K'};
-let db=null,assets=null,canEdit=false,editing=false,dbEmpty=false;
+let site={app_url:'',latest_id:'',followers:'6,595',likes:'48.3K'};
+let isOwner=false,editing=false;
 const KINDS=['Horror','Animation','Drama','Other'];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pd=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null};
 const fmtD=s=>{const d=pd(s);return d?d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):''};
 const fmtV=v=>{v=Number(v)||0;return v>=1000?(v/1000).toFixed(v>=100000?0:1).replace(/\.0$/,'')+'K':String(v)};
-const blob=id=>'/_blob/'+encodeURIComponent(id);
-const coverSrc=f=>f.coverAsset?blob(f.coverAsset):(/^media\/[\w.-]+$/.test(f.cover||'')?f.cover:'');
-const videoSrc=f=>f.videoAsset?blob(f.videoAsset):(/^\d+$/.test(f.id)?'media/'+f.id+'.mp4':'');
+const okSrc=s=>{s=String(s||'');return /^media\/[\w.-]+$/.test(s)||s.startsWith(SUPA_URL+'/storage/v1/object/public/media/')?s:''};
+const coverSrc=f=>okSrc(f.cover);
+const videoSrc=f=>okSrc(f.video);
 const tkUrl=f=>/^https:\/\//i.test(f.tiktok||'')?f.tiktok:'https://www.tiktok.com/@aibypsa';
 const visible=()=>films.filter(f=>editing||!f.hidden).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
 const byId=id=>films.find(f=>f.id===id);
-const latest=()=>{const l=byId(site.latestId);return l&&!l.hidden?l:visible().filter(f=>!f.hidden)[0]};
+const latest=()=>{const l=byId(site.latest_id);return l&&!l.hidden?l:visible().filter(f=>!f.hidden)[0]};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ---------- hero collage: pieces of one still [x,y,w,h,shape] in % of the stage
@@ -494,14 +513,14 @@ const renderLatest=()=>{
   const others=visible().filter(x=>!x.hidden&&x!==f&&coverSrc(x));
   D.forEach((d,k)=>{const o=others[k%Math.max(1,others.length)];const s=o?coverSrc(o):'';d.el.hidden=!s;if(s&&d.im.getAttribute('src')!==s)d.im.src=s});
   $('lt').hidden=!f||$('lt').dataset.closed==='1';
-  if(!f){cap.querySelector('p').textContent='';return}
+  if(!f)return;
   $('lt-img').src=src;$('lt-en').textContent=f.en;$('lt-my').textContent=f.my;$('lt-date').textContent=fmtD(f.date);
   $('lt').dataset.id=f.id;$('capWatch').dataset.id=f.id;
   $('cap-en').textContent=f.en;$('cap-my').textContent=f.my;
 };
 const renderSite=()=>{
-  const al=$('appLink'),ok=/^https:\/\//i.test(site.appUrl||'');
-  if(ok){al.href=site.appUrl;al.textContent='Get the Foryou app';al.removeAttribute('aria-disabled');$('appUrl').textContent=site.appUrl.replace(/^https:\/\//i,'')}
+  const al=$('appLink'),ok=/^https:\/\//i.test(site.app_url||'');
+  if(ok){al.href=site.app_url;al.textContent='Get the Foryou app';al.removeAttribute('aria-disabled');$('appUrl').textContent=site.app_url.replace(/^https:\/\//i,'')}
   else{al.removeAttribute('href');al.textContent='Link coming soon';al.setAttribute('aria-disabled','true');$('appUrl').textContent=''}
   $('st-f').textContent=site.followers||'';$('st-l').textContent=site.likes||'';
 };
@@ -512,6 +531,18 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 try{if(sessionStorage.getItem('psa-lx'))$('lt').dataset.closed='1'}catch(e){}
 $('lx').addEventListener('click',e=>{e.stopPropagation();$('lt').hidden=true;$('lt').dataset.closed='1';try{sessionStorage.setItem('psa-lx','1')}catch(e){}});
 renderAll();
+
+// ---------- load from the database
+const load=async()=>{
+  if(!sb)return;
+  try{
+    const [fr,sr]=await Promise.all([sb.from('films').select('*'),sb.from('site').select('*').eq('id',1).maybeSingle()]);
+    if(!fr.error&&fr.data&&fr.data.length)films=fr.data.map(x=>({...x,views:Number(x.views)||0,tall:!!x.tall,hidden:!!x.hidden}));
+    if(!sr.error&&sr.data)site={...site,...sr.data};
+    renderAll();
+  }catch(e){}
+};
+load();
 
 // ---------- player
 const dlg=$('dlg'),pv=$('pv');
@@ -531,79 +562,115 @@ const openPlayer=id=>{
   }
   dlg.showModal?dlg.showModal():dlg.setAttribute('open','');
 };
-const closePlayer=()=>{pv.innerHTML='';dlg.close?dlg.close():dlg.removeAttribute('open')};
-$('dx').addEventListener('click',closePlayer);
-dlg.addEventListener('click',e=>{if(e.target===dlg)closePlayer()});
+const closeD=d=>{d.close?d.close():d.removeAttribute('open')};
+const openD=d=>{d.showModal?d.showModal():d.setAttribute('open','')};
+$('dx').addEventListener('click',()=>{pv.innerHTML='';closeD(dlg)});
+dlg.addEventListener('click',e=>{if(e.target===dlg){pv.innerHTML='';closeD(dlg)}});
 dlg.addEventListener('close',()=>{pv.innerHTML=''});
+
+// ---------- owner login
+const lg=$('lg');
+$('ownerLink').addEventListener('click',e=>{e.preventDefault();if(isOwner){setEditing(true);scrollTo({top:$('films').offsetTop-20})}else{$('lg-status').textContent='';openD(lg)}});
+$('lg-cancel').addEventListener('click',()=>closeD(lg));
+$('lg-form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!sb){$('lg-status').textContent='Can’t reach the website database. Check your internet and try again.';return}
+  $('lg-status').textContent='Signing in…';
+  const {error}=await sb.auth.signInWithPassword({email:$('lg-email').value.trim(),password:$('lg-pass').value});
+  if(error){$('lg-status').textContent='Sign-in failed: '+error.message;return}
+  $('lg-pass').value='';
+  await checkOwner();
+  if(isOwner){closeD(lg);setEditing(true);scrollTo({top:$('films').offsetTop-20})}
+  else{$('lg-status').textContent='This account is not the site owner.';await sb.auth.signOut()}
+});
+const checkOwner=async()=>{
+  isOwner=false;
+  if(!sb)return;
+  const {data:{session}}=await sb.auth.getSession();
+  if(session){const {data}=await sb.from('admins').select('user_id').eq('user_id',session.user.id).maybeSingle();isOwner=!!data}
+  $('editBtn').hidden=!isOwner;
+  $('ownerLink').textContent=isOwner?'Edit site':'Owner login';
+};
+checkOwner();
+$('eb-out').addEventListener('click',async()=>{if(sb)await sb.auth.signOut();isOwner=false;setEditing(false);$('editBtn').hidden=true;$('ownerLink').textContent='Owner login'});
 
 // ---------- editor
 const ed=$('ed'),es=$('ed-status');
 let cur=null,delArm=false;
 const openEditor=f=>{
-  cur=f?{...f}:{id:'f'+Date.now().toString(36),en:'',my:'',kind:'Horror',date:'',views:0,tiktok:'',tall:false,hidden:false,isNew:true};
+  cur=f?{...f}:{id:'f'+Date.now().toString(36),en:'',my:'',kind:'Horror',date:'',views:0,tiktok:'',tall:false,hidden:false,cover:'',video:'',isNew:true};
   $('ed-title').textContent=f?'Edit film':'Add a film';
   $('ed-en').value=cur.en||'';$('ed-my').value=cur.my||'';$('ed-kind').value=KINDS.includes(cur.kind)?cur.kind:'Other';
   $('ed-date').value=cur.date||'';$('ed-views').value=cur.views||0;$('ed-tiktok').value=cur.tiktok||'';$('ed-hidden').checked=!!cur.hidden;
   $('ed-cover').value='';$('ed-video').value='';
   const c=coverSrc(cur);$('ed-prev').innerHTML=c?`<img src="${esc(c)}" alt="Current cover">`:'<span>No cover yet</span>';
-  $('ed-vnow').textContent=cur.videoAsset?'A video is uploaded. Choose a file to replace it.':'No video uploaded yet: the film opens on TikTok.';
+  $('ed-vnow').textContent=videoSrc(cur)?'This film has a video. Choose a file only to replace it.':'No video yet: the film opens on TikTok.';
   $('ed-del').hidden=!f;$('ed-del').textContent='Delete film';delArm=false;
   es.textContent='';$('ed-save').disabled=false;
-  ed.showModal?ed.showModal():ed.setAttribute('open','');
+  openD(ed);
 };
 const isTall=file=>new Promise(res=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{res(i.naturalHeight>i.naturalWidth);URL.revokeObjectURL(u)};i.onerror=()=>{res(false);URL.revokeObjectURL(u)};i.src=u});
-const MAX=32*1024*1024;
-const clean=o=>{const r={};for(const k of ['id','en','my','kind','date','views','tiktok','tall','hidden','cover','coverAsset','videoAsset'])if(o[k]!==undefined)r[k]=o[k];return r};
+const MAX=50*1024*1024;
+const upload=async(file,id,what)=>{
+  const ext=(file.name.split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'');
+  const path=`${id}/${what}-${Date.now()}.${ext}`;
+  const {error}=await sb.storage.from('media').upload(path,file,{contentType:file.type||undefined,upsert:false});
+  if(error)throw error;
+  return sb.storage.from('media').getPublicUrl(path).data.publicUrl;
+};
 $('ed-cover').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);$('ed-prev').innerHTML=`<img src="${u}" alt="New cover">`});
 $('ed-form').addEventListener('submit',async e=>{
   e.preventDefault();
-  if(!db){es.textContent='Saving works on the published page, signed in as its owner.';return}
+  if(!sb||!isOwner){es.textContent='Please sign in as the owner first.';return}
   const en=$('ed-en').value.trim(),my=$('ed-my').value.trim();
   if(!en&&!my){es.textContent='Give the film a title.';return}
   const tk=$('ed-tiktok').value.trim();
   if(tk&&!/^https:\/\//i.test(tk)){es.textContent='The TikTok link must start with https://';return}
   const cf=$('ed-cover').files[0],vf=$('ed-video').files[0];
-  if(cf&&cf.size>MAX||vf&&vf.size>MAX){es.textContent='Each file must be 32 MB or smaller.';return}
-  if((cf||vf)&&!assets){es.textContent='Only the owner can upload files.';return}
+  if(cf&&cf.size>MAX||vf&&vf.size>MAX){es.textContent='Each file must be 50 MB or smaller.';return}
   $('ed-save').disabled=true;
   try{
-    const out={...cur,en,my,kind:$('ed-kind').value,date:$('ed-date').value,views:Math.max(0,Number($('ed-views').value)||0),tiktok:tk,hidden:$('ed-hidden').checked};
-    if(cf){es.textContent='Uploading cover…';const a=await assets.upload(cf);out.coverAsset=a.id;out.tall=await isTall(cf)}
-    if(vf){es.textContent='Uploading video… this can take a minute.';const a=await assets.upload(vf);out.videoAsset=a.id}
+    const out={id:cur.id,en,my,kind:$('ed-kind').value,date:$('ed-date').value,views:Math.max(0,Number($('ed-views').value)||0),tiktok:tk,hidden:$('ed-hidden').checked,tall:!!cur.tall,cover:cur.cover||'',video:cur.video||'',updated_at:new Date().toISOString()};
+    if(cf){es.textContent='Uploading cover…';out.cover=await upload(cf,out.id,'cover');out.tall=await isTall(cf)}
+    if(vf){es.textContent='Uploading video… this can take a minute. Keep this page open.';out.video=await upload(vf,out.id,'video')}
     es.textContent='Saving…';
-    if(dbEmpty){for(const b of BUILTIN)if(b.id!==out.id)await db.doc('films/'+b.id).set(clean(b));dbEmpty=false}
-    await db.doc('films/'+out.id).set(clean(out));
-    ed.close?ed.close():ed.removeAttribute('open');
+    const {error}=await sb.from('films').upsert(out);
+    if(error)throw error;
+    closeD(ed);await load();
   }catch(err){es.textContent='Not saved: '+(err&&err.message?err.message:'something went wrong')+'. Try again.';$('ed-save').disabled=false}
 });
 $('ed-del').addEventListener('click',async()=>{
   if(!delArm){delArm=true;$('ed-del').textContent='Tap again to delete';return}
-  if(!db||!cur)return;
-  try{es.textContent='Deleting…';if(dbEmpty){for(const b of BUILTIN)if(b.id!==cur.id)await db.doc('films/'+b.id).set(clean(b));dbEmpty=false}await db.doc('films/'+cur.id).delete();ed.close()}
-  catch(err){es.textContent='Not deleted: '+(err&&err.message?err.message:'something went wrong')}
+  if(!sb||!cur)return;
+  es.textContent='Deleting…';
+  const {error}=await sb.from('films').delete().eq('id',cur.id);
+  if(error){es.textContent='Not deleted: '+error.message;return}
+  closeD(ed);await load();
 });
-$('ed-cancel').addEventListener('click',()=>ed.close?ed.close():ed.removeAttribute('open'));
+$('ed-cancel').addEventListener('click',()=>closeD(ed));
 
 // ---------- site settings
 const sd=$('sd');
 const openSettings=()=>{
-  $('sd-app').value=site.appUrl||'';$('sd-f').value=site.followers||'';$('sd-l').value=site.likes||'';
+  $('sd-app').value=site.app_url||'';$('sd-f').value=site.followers||'';$('sd-l').value=site.likes||'';
   $('sd-latest').innerHTML='<option value="">Newest film</option>'+visible().filter(f=>!f.hidden).map(f=>`<option value="${esc(f.id)}">${esc(f.en||f.my)}</option>`).join('');
-  $('sd-latest').value=site.latestId||'';$('sd-status').textContent='';
-  sd.showModal?sd.showModal():sd.setAttribute('open','');
+  $('sd-latest').value=site.latest_id||'';$('sd-status').textContent='';
+  openD(sd);
 };
 $('sd-form').addEventListener('submit',async e=>{
   e.preventDefault();
-  if(!db){$('sd-status').textContent='Saving works on the published page, signed in as its owner.';return}
+  if(!sb||!isOwner){$('sd-status').textContent='Please sign in as the owner first.';return}
   const app=$('sd-app').value.trim();
   if(app&&!/^https:\/\//i.test(app)){$('sd-status').textContent='The app link must start with https://';return}
-  try{$('sd-status').textContent='Saving…';await db.doc('site/main').set({appUrl:app,latestId:$('sd-latest').value,followers:$('sd-f').value.trim(),likes:$('sd-l').value.trim()});sd.close()}
-  catch(err){$('sd-status').textContent='Not saved: '+(err&&err.message?err.message:'something went wrong')}
+  $('sd-status').textContent='Saving…';
+  const {error}=await sb.from('site').upsert({id:1,app_url:app,latest_id:$('sd-latest').value,followers:$('sd-f').value.trim(),likes:$('sd-l').value.trim()});
+  if(error){$('sd-status').textContent='Not saved: '+error.message;return}
+  closeD(sd);await load();
 });
-$('sd-cancel').addEventListener('click',()=>sd.close?sd.close():sd.removeAttribute('open'));
+$('sd-cancel').addEventListener('click',()=>closeD(sd));
 
 // ---------- edit mode
-const setEditing=on=>{editing=on;document.body.classList.toggle('editing',on);$('editBtn').textContent=on?'Done editing':'Edit site';renderAll()};
+const setEditing=on=>{editing=on&&isOwner;document.body.classList.toggle('editing',editing);$('editBtn').textContent=editing?'Done editing':'Edit site';renderAll()};
 $('editBtn').addEventListener('click',()=>setEditing(!editing));
 $('eb-add').addEventListener('click',()=>openEditor(null));
 $('eb-site').addEventListener('click',openSettings);
@@ -616,25 +683,6 @@ document.addEventListener('click',e=>{
   if(editing&&b.classList.contains('film'))openEditor(byId(b.dataset.id));
   else openPlayer(b.dataset.id);
 });
-
-// ---------- shared data (published page only)
-(async()=>{
-  const c=window.claude;if(!c||!c.use)return;
-  try{
-    const u=await c.use('user');
-    canEdit=u?!!(await u.isOwner()):false;
-    if(canEdit)$('editBtn').hidden=false;
-  }catch(e){}
-  if(canEdit){try{assets=await c.use('assets')}catch(e){assets=null}}
-  try{db=await c.use('db')}catch(e){db=null}
-  if(!db)return;
-  db.collection('films').onSnapshot(snap=>{
-    if(snap.docs.length){films=snap.docs.map(d=>{const x=d.data();return{...x,id:x.id||d.id,views:Number(x.views)||0,tall:!!x.tall,hidden:!!x.hidden}});dbEmpty=false}
-    else if(!(snap.metadata&&snap.metadata.fromCache)){dbEmpty=true}
-    renderAll();
-  },()=>{});
-  db.doc('site/main').onSnapshot(s=>{if(s.exists){site={...site,...s.data()};renderAll()}},()=>{});
-})();
 }
 </script>
 </body>
