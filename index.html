@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ai by PSA</title>
+<link rel="icon" type="image/png" href="media/icon.png">
+<link rel="apple-touch-icon" href="media/icon.png">
 <meta name="claude:search" content="The website of Ai by PSA, a creator of short Myanmar horror films and animations made with AI. Minimal white collage design in sky blue, black and white: a film still cut into circles, arches and strips that reassemble as you scroll, a tiny fixed menu, a filterable film grid that opens a player or TikTok, a most-watched bar chart, a section linking to the Foryou short-drama site, an about section, and an owner login with an edit mode for uploading covers and videos and changing titles. Also a filmography, video portfolio or TikTok creator page.">
 <meta name="description" content="Ai by PSA makes short Myanmar horror films and animations with AI. Watch The Last Train, School, The Other Me, Monster, Star and more, and follow @aibypsa on TikTok.">
 <link rel="canonical" href="https://phoopyaeshwinpyone-psa.github.io/ai-by-psa/">
@@ -34,13 +36,15 @@ button{font:inherit;color:inherit}
 .lbl{font-size:13px;font-weight:800;letter-spacing:.02em;text-transform:uppercase}
 
 /* fixed chrome */
-.brand{position:fixed;top:20px;left:max(24px,2vw);z-index:20;display:flex;gap:18px;align-items:flex-start;color:#fff;mix-blend-mode:difference;text-decoration:none}
+.brand{position:fixed;top:14px;left:max(20px,2vw);z-index:20;display:flex;gap:16px;align-items:center;color:#000;text-decoration:none}
+.brand .lg{height:64px;width:auto;display:block}
+.tagl{position:fixed;top:30px;left:calc(max(20px,2vw) + 104px);z-index:20;font-size:13px;line-height:1.5;max-width:15em;color:#fff;mix-blend-mode:difference;pointer-events:none}.brand .lg-d{display:none}.brand.dk .lg-l{display:none}.brand.dk .lg-d{display:block}.brand.dk{color:#fff}
 .brand b{font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1}
 .brand span{font-size:13px;line-height:1.5;max-width:15em}
 .tt{position:fixed;top:14px;right:max(16px,2vw);z-index:20;width:44px;height:44px;display:grid;place-items:center;color:#fff;mix-blend-mode:difference}
 .tt svg{width:22px;height:22px}
 .menu{position:fixed;left:max(24px,2vw);bottom:22px;z-index:20;display:grid;gap:0;color:#fff;mix-blend-mode:difference}
-.brand.sky,.tt.sky,.menu.sky{mix-blend-mode:normal;color:#000}
+.tt.sky,.menu.sky,.tagl.sky{mix-blend-mode:normal;color:#000}
 .menu a{text-decoration:none;font-size:13px;font-weight:800;text-transform:uppercase;line-height:1.35;padding:1px 0}
 .menu a:hover{text-decoration:underline}
 .menu a.gap{margin-top:14px}
@@ -52,7 +56,7 @@ button{font:inherit;color:inherit}
 .latest .x{position:absolute;top:2px;right:2px;width:36px;height:36px;border:0;background:none;font-size:20px;cursor:pointer;color:#000}
 .latest[hidden]{display:none}
 @media(max-width:700px){
- .brand span{display:none}
+ .tagl{display:none}.brand .lg{height:48px}
  .menu{grid-auto-flow:column;gap:14px;bottom:auto;top:20px;left:auto;right:64px}
  .menu a.gap,.menu .opt{display:none}
  .latest{display:none}
@@ -223,7 +227,7 @@ dialog::backdrop{background:rgba(0,0,0,.88)}
 </style>
 </head>
 <body>
-<a class="brand" href="#top" aria-label="Ai by PSA, back to top"><b>AI BY PSA</b><span>Short Myanmar horror films and animations, made with AI.</span></a>
+<a class="brand" href="#top" aria-label="Ai by PSA, back to top"><img class="lg lg-l" src="media/logo.png" alt="AI BY PSA"><img class="lg lg-d" src="media/logo-dark.png" alt=""></a><span class="tagl">Short Myanmar horror films and animations, made with AI.</span>
 <a class="tt" href="https://www.tiktok.com/@aibypsa" target="_blank" rel="noopener" aria-label="Ai by PSA on TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.1-2.8V9a6.2 6.2 0 1 0 5.4 6.2V8.6a7.6 7.6 0 0 0 4.4 1.4V6.7a4.4 4.4 0 0 1-4.4-4.4z"/></svg></a>
 <nav class="menu" aria-label="Main">
   <a href="#films">Films</a>
@@ -461,8 +465,10 @@ const decorPos=[[-4,14,16,22,'c'],[86,8,14,30,'p'],[-3,44,12,24,'a'],[88,60,16,2
 const dw=$('decor');
 const D=decorPos.map(([l,t,w,h,s],k)=>{const el=document.createElement('div');el.className='dc'+(s?' s-'+s:'');Object.assign(el.style,{left:l+'vw',top:t+'vh',width:w+'vw',height:h+'vh'});const im=document.createElement('img');im.alt='';el.appendChild(im);dw.appendChild(el);return{el,im,r:(k%2?1:-1)*(10+k*7),d:k%2?1:-1}});
 const hero=$('hero'),cap=$('cap'),cue=$('cue');
-const appSec=$('app'),chromeEls=['.brand','.tt','.menu'].map(s=>document.querySelector(s));
-const chrome=()=>{const a=appSec.getBoundingClientRect();chromeEls.forEach(el=>{const b=el.getBoundingClientRect();el.classList.toggle('sky',b.bottom>a.top&&b.top<a.bottom)})};
+const appSec=$('app'),chromeEls=['.tt','.menu','.tagl'].map(s=>document.querySelector(s)),brandEl=document.querySelector('.brand');
+const chrome=()=>{const a=appSec.getBoundingClientRect();chromeEls.forEach(el=>{const b=el.getBoundingClientRect();el.classList.toggle('sky',b.bottom>a.top&&b.top<a.bottom)});
+  const r=brandEl.getBoundingClientRect(),under=document.elementsFromPoint(r.left+r.width*.3,r.top+r.height/2).find(e=>!brandEl.contains(e));
+  brandEl.classList.toggle('dk',!!(under&&under.closest('footer,.pc,.shot,.phone,dialog,.pv')))};
 const ease=t=>1-(1-t)**3;
 let ticking=false;
 const draw=()=>{
